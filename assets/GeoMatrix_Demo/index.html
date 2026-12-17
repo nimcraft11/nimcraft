@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <!-- Custom PreHead code is injected here -->
+
+
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name ="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta charset="utf-8"/>
+
+        <!-- Builtin injector for disabling cache -->
+        <meta http-equiv="pragma" content="no-cache"/>
+
+        <!-- Set the title bar of the page -->
+        <title>GeoMatrix Demo</title>
+        <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261217-geomatrix">
+        <link rel="icon" type="image/x-icon" sizes="64x64" href="favicon.ico?v=20261217-geomatrix">
+        <link rel="stylesheet" href="loading-screen.css?v=20261217-wardrobe">
+        <link rel="stylesheet" href="game-settings.css?v=20261217-wardrobe">
+        <link rel="stylesheet" href="avatar-painter.css?v=20261217-wardrobe">
+
+        <!-- Custom PreStyle code is injected here -->
+
+
+        <!-- Set the background colour of the document -->
+        <style>
+            body {
+                background: #000;
+                color: #cccccc;
+                margin: 0px;
+                padding: 0px;
+                border: 0px;
+            }
+
+            html, body { width: 100%; height: 100%; overflow: hidden; }
+            #canvas {
+                position: fixed !important;
+                top: 50% !important;
+                left: 50% !important;
+                right: auto !important;
+                bottom: auto !important;
+                transform: translate(-50%, -50%) !important;
+                width: var(--game-display-width, 100vw) !important;
+                height: var(--game-display-height, auto) !important;
+                display: block;
+            }
+            canvas {
+                image-rendering: optimizeSpeed;
+                -webkit-interpolation-mode: nearest-neighbor;
+                -ms-touch-action: none;
+                touch-action: none;
+                margin: 0px;
+                padding: 0px;
+                border: 0px;
+            }
+            :-webkit-full-screen #canvas {
+                width: 100%;
+                height: 100%;
+            }
+            :-webkit-full-screen {
+                width: 100%;
+                height: 100%;
+            }
+
+            /* Custom Runner Styles */
+            div.gm4html5_div_class {
+                margin: 0px;
+                padding: 0px;
+                border: 0px;
+            }
+            div.gm4html5_login {
+                padding: 20px;
+                position: absolute;
+                border: solid 2px #000000;
+                background-color: #404040;
+                color:#00ff00;
+                border-radius: 15px;
+                box-shadow: #101010 20px 20px 40px;
+            }
+            div.gm4html5_cancel_button {
+                float: right;
+            }
+            div.gm4html5_login_button {
+                float: left;
+            }
+            div.gm4html5_login_header {
+                text-align: center;
+            }
+            /* END - Custom Runner Styles */
+
+        </style>
+
+        <!-- Custom PostStyle code is injected here -->
+
+
+        <!-- Builtin injector for injecting flurry analytics code -->
+
+    </head>
+
+    <!-- Custom PostHead code is injected here -->
+
+
+    <!-- Custom PreBody code is injected here -->
+
+
+    <body>
+        <!-- Custom BodyStart code is injected here -->
+
+
+        <section id="game-loader" aria-label="Loading Geo Matrix">
+            <header class="loader-top">
+                <a class="loader-brand" href="../../demos.html">NIM<span>CRAFT</span> / GAMES</a>
+                <span class="loader-edition">Browser demo</span>
+            </header>
+            <div class="loader-content">
+                <div class="loader-heading">
+                <p class="loader-eyebrow">WELCOME TO</p>
+                <h1 class="loader-title">GEO<span>MATRIX</span></h1>
+                <p class="loader-tagline">Your adventure is about to begin.</p>
+                </div>
+                <div class="loader-progress-panel">
+                <div class="loader-progress-inner">
+                <div class="loader-readout">
+                    <span id="loader-status" role="status" aria-live="polite">Preparing the adventure</span>
+                    <span id="loader-percent" aria-hidden="true">0%</span>
+                </div>
+                <div id="loader-progress" class="loader-track" role="progressbar" aria-label="Game loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="loader-fill" class="loader-fill"></div>
+                </div>
+                <p id="loader-tip" class="loader-tip"><strong>Stay sharp.</strong> Every level has its own traps.</p>
+                <button id="loader-retry" type="button" hidden>Try again</button>
+                </div>
+                </div>
+            </div>
+            <footer class="loader-bottom">
+                <span><span class="loader-signal" aria-hidden="true"></span>Adventure incoming</span>
+                <span>nimcraft.io</span>
+            </footer>
+        </section>
+
+        <section id="local-preview-help" hidden style="max-width: 560px; margin: 12vh auto; padding: 24px; font: 18px/1.6 Arial, sans-serif;">
+            <h1>Play Geo Matrix</h1>
+            <p>Chrome blocks the game's artwork when this page is opened directly as a file. Open the website preview to play in colour.</p>
+            <a href="http://localhost:8765/demos.html" style="color: #6ce6ff;">Open local preview</a>
+            <p>The local preview server must be running on this computer.</p>
+        </section>
+
+        <div id="game-ui" hidden>
+            <div id="avatar-emote-bubble" hidden aria-live="polite"></div>
+            <div class="game-toolbar">
+            <button id="settings-trigger" class="game-settings-trigger" type="button" aria-haspopup="dialog" aria-controls="game-settings" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 17h16"/><path d="M8 3v8m8 2v8"/></svg>
+                Settings
+            </button>
+            <button id="pause-trigger" class="game-settings-trigger" type="button" aria-haspopup="dialog" aria-controls="game-pause" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+                Pause
+            </button>
+            <button id="avatar-trigger" class="game-settings-trigger" type="button" aria-controls="game-avatar" aria-expanded="false" disabled>
+                <img id="avatar-toolbar-preview" width="20" height="20" alt="">
+                Avatar room
+            </button>
+            <button id="emote-game-trigger" class="game-settings-trigger" type="button" hidden>Y · Emote</button>
+            </div>
+            <div id="direction-controls" hidden aria-label="On-screen game controls">
+                <div class="direction-pad" role="group" aria-label="Direction buttons">
+                    <button type="button" class="direction-button direction-up" data-control-key="38" aria-label="Up / jump" aria-pressed="false">↑</button>
+                    <button type="button" class="direction-button direction-left" data-control-key="37" aria-label="Left" aria-pressed="false">←</button>
+                    <button type="button" class="direction-button direction-down" data-control-key="40" aria-label="Down" aria-pressed="false">↓</button>
+                    <button type="button" class="direction-button direction-right" data-control-key="39" aria-label="Right" aria-pressed="false">→</button>
+                </div>
+                <div class="direction-actions" role="group" aria-label="Action buttons">
+                    <button type="button" class="direction-action" data-control-key="70" aria-label="Swing" aria-pressed="false">SWING</button>
+                    <button type="button" class="direction-action" data-control-key="69" aria-label="Dash" aria-pressed="false">DASH</button>
+                </div>
+            </div>
+        </div>
+        <dialog id="game-pause" aria-labelledby="pause-title">
+            <div class="pause-content">
+                <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+                <h2 id="pause-title">Paused</h2>
+                <p>Your adventure will wait.</p>
+                <button id="game-resume" class="settings-done" type="button">Resume</button>
+            </div>
+        </dialog>
+        <dialog id="game-settings" aria-labelledby="settings-title">
+            <header class="settings-header">
+                <h2 id="settings-title">Settings</h2>
+                <button id="settings-close" class="settings-close" type="button" aria-label="Close settings">×</button>
+            </header>
+            <div class="settings-body">
+                <label class="settings-volume-label" for="settings-volume">Volume <output id="settings-volume-value" for="settings-volume">100%</output></label>
+                <input id="settings-volume" type="range" min="0" max="100" step="1" value="100" aria-describedby="settings-volume-description">
+                <p id="settings-volume-description" class="settings-description">Music, sound effects and cutscenes.</p>
+                <fieldset class="settings-controls">
+                    <legend>On-screen controls</legend>
+                    <label class="settings-control-choice">
+                        <input type="radio" name="control-layout" value="buttons">
+                        <span><strong>Direction buttons</strong><small>Left, down, up and right</small></span>
+                    </label>
+                    <label class="settings-control-choice">
+                        <input type="radio" name="control-layout" value="joystick" checked>
+                        <span><strong>Joystick</strong><small>Drag to move and jump</small></span>
+                    </label>
+                </fieldset>
+                <p class="settings-controls-note">Selecting a layout enables phone controls.</p>
+            </div>
+            <footer class="settings-footer">
+                <p>Your preferences are saved automatically.</p>
+                <button id="settings-done" class="settings-done" type="button">Done</button>
+            </footer>
+        </dialog>
+
+        <div class="gm4html5_div_class" id="gm4html5_div_id">
+
+            <!-- Builtin injector for splash screen -->
+
+
+            <!-- Custom PreCanvas code is injected here -->
+
+
+            <!-- Create the canvas element the game draws to -->
+            <canvas id="canvas" width="1366" height="768" style="position: absolute; top: 50%; left: 50%; bottom: -50%; right: -50%; transform: translate(-50%, -50%);">
+
+                <p>Your browser doesn't support HTML5 canvas.</p>
+            </canvas>
+
+            <!-- Custom PostCanvas code is injected here -->
+
+        </div>
+
+        <section id="game-avatar" aria-labelledby="avatar-title" tabindex="-1" hidden>
+            <header class="settings-header">
+                <div class="avatar-room-actions">
+                    <button id="avatar-close" class="avatar-small-button avatar-back" type="button">← Back to menu</button>
+                    <button id="avatar-save" class="settings-done" type="button">Save avatar</button>
+                </div>
+                <h2 id="avatar-title">Avatar room</h2>
+            </header>
+            <div class="avatar-characters" aria-label="Choose a character">
+                <p>Choose a character, then make it yours. Undo restores your previous design.</p>
+                <div id="avatar-characters" role="group" aria-label="Character presets"></div>
+            </div>
+            <div class="avatar-extras">
+                <fieldset class="avatar-emotes">
+                    <legend>Emotes <span>Press Y to use</span></legend>
+                    <div id="avatar-emote-list">
+                        <button type="button" data-emote="wave" aria-pressed="true">Wave</button>
+                        <button type="button" data-emote="dance" aria-pressed="false">Dance</button>
+                        <button type="button" data-emote="jump" aria-pressed="false">Jump</button>
+                        <button type="button" data-emote="spin" aria-pressed="false">Spin</button>
+                        <button type="button" data-emote="heart" aria-pressed="false">Heart</button>
+                    </div>
+                </fieldset>
+                <fieldset class="avatar-slots">
+                    <legend>Saved avatars</legend>
+                    <button id="avatar-new" class="avatar-slot avatar-new" type="button">＋ New Avatar</button>
+                    <div id="avatar-save-slots" role="group" aria-label="Saved avatar slots"></div>
+                </fieldset>
+            </div>
+            <div class="avatar-workspace">
+                <div>
+                    <div class="avatar-history">
+                        <button id="avatar-undo" type="button" class="avatar-small-button" disabled>Undo</button>
+                        <button id="avatar-redo" type="button" class="avatar-small-button" disabled>Redo</button>
+                        <button id="avatar-zoom-out" type="button" class="avatar-small-button" aria-label="Zoom out">−</button>
+                        <output id="avatar-zoom">4×</output>
+                        <button id="avatar-zoom-in" type="button" class="avatar-small-button" aria-label="Zoom in">+</button>
+                        <label><input id="avatar-grid-toggle" type="checkbox" checked> Grid</label>
+                    </div>
+                    <div class="avatar-live-preview" aria-label="Live avatar preview">
+                        <span class="avatar-live-label">Live<br><strong>Preview</strong></span>
+                        <canvas id="avatar-preview" width="96" height="72" aria-label="Painted avatar preview"></canvas>
+                    </div>
+                    <div id="avatar-viewport"><div class="avatar-surface show-grid">
+                        <canvas id="avatar-editor" width="64" height="64" tabindex="0" aria-label="Avatar painting canvas" aria-describedby="avatar-drawing-help"></canvas>
+                        <div class="avatar-grid" aria-hidden="true"></div>
+                        <div id="avatar-cursor" aria-hidden="true" hidden></div>
+                    </div>
+                    </div>
+                    <p id="avatar-drawing-help" class="avatar-drawing-help">Choose a layer, pick a tool and colour, then draw. Zoom with + / −. Use Move to drag the picture. Eraser restores original colours.</p>
+                </div>
+                <div class="avatar-tools">
+                    <fieldset>
+                        <legend>1 · Choose a layer</legend>
+                        <div class="avatar-tools-row">
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-layer" value="body" checked> Body</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-layer" value="eyes"> Eyes &amp; details</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-layer" value="leftHand"> Left hand</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-layer" value="rightHand"> Right hand</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-layer" value="hat"> Hat</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-layer" value="backItem"> Back item</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-layer" value="frontItem"> Front item</label>
+                        </div>
+                        <p id="avatar-layer-help">Body paint stays behind the animated face.</p>
+                    </fieldset>
+                    <label class="avatar-field-label" for="avatar-item-template">Create a custom item</label>
+                    <div class="avatar-item-tools"><select id="avatar-item-template"><option value="crown">Crown</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="wings">Wings</option><option value="blank">Blank hat</option></select><button id="avatar-item-add" type="button" class="avatar-small-button">Create</button></div>
+                    <fieldset>
+                        <legend>2 · Choose a tool</legend>
+                        <div class="avatar-tools-row">
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-tool" value="brush" checked> Brush</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-tool" value="eraser"> Eraser</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-tool" value="fill"> Fill</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-tool" value="picker"> Pick colour</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-tool" value="line"> Line</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-tool" value="rectangle"> Rectangle</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-tool" value="ellipse"> Circle</label>
+                            <label class="avatar-tool-choice"><input type="radio" name="avatar-tool" value="move"> Move</label>
+                        </div>
+                    </fieldset>
+                    <label class="avatar-mirror"><input id="avatar-mirror" type="checkbox"> Mirror strokes on both sides</label>
+                    <span class="avatar-field-label">3 · Choose a colour</span>
+                    <div class="avatar-palette" role="group" aria-label="Paint colours">
+                        <button type="button" class="avatar-swatch" data-avatar-colour="#00e6dc" style="--paint-color:#00e6dc" aria-label="Cyan paint" aria-pressed="false"></button>
+                        <button type="button" class="avatar-swatch" data-avatar-colour="#ff7a00" style="--paint-color:#ff7a00" aria-label="Orange paint" aria-pressed="true"></button>
+                        <button type="button" class="avatar-swatch" data-avatar-colour="#ffd84a" style="--paint-color:#ffd84a" aria-label="Yellow paint" aria-pressed="false"></button>
+                        <button type="button" class="avatar-swatch" data-avatar-colour="#f5fff9" style="--paint-color:#f5fff9" aria-label="White paint" aria-pressed="false"></button>
+                        <button type="button" class="avatar-swatch" data-avatar-colour="#9a6bff" style="--paint-color:#9a6bff" aria-label="Purple paint" aria-pressed="false"></button>
+                        <button type="button" class="avatar-swatch" data-avatar-colour="#ff669c" style="--paint-color:#ff669c" aria-label="Pink paint" aria-pressed="false"></button>
+                        <button type="button" class="avatar-swatch" data-avatar-colour="#61e578" style="--paint-color:#61e578" aria-label="Green paint" aria-pressed="false"></button>
+                        <button type="button" class="avatar-swatch" data-avatar-colour="#152132" style="--paint-color:#152132" aria-label="Dark paint" aria-pressed="false"></button>
+                    </div>
+                    <label class="avatar-custom-colour" for="avatar-colour">Custom colour <input id="avatar-colour" type="color" value="#ff7a00"></label>
+                    <label class="avatar-field-label" for="avatar-brush-size">Brush size</label>
+                    <select id="avatar-brush-size"><option value="1">1 pixel · Fine</option><option value="3" selected>3 pixels · Medium</option><option value="7">7 pixels · Wide</option></select>
+                    <div class="avatar-fill-reset">
+                        <button id="avatar-fill" type="button" class="avatar-small-button">Fill layer</button>
+                        <button id="avatar-reset" type="button" class="avatar-small-button">Reset layer</button>
+                    </div>
+                </div>
+            </div>
+            <footer class="avatar-footer">
+                <p id="avatar-status" role="status" aria-live="polite">Paint your design, then save it to use in the game.</p>
+            </footer>
+        </section>
+        <section id="avatar-replace-confirm" class="avatar-confirm" role="dialog" aria-modal="true" aria-labelledby="avatar-confirm-title" hidden>
+            <div class="avatar-confirm-card">
+                <p class="avatar-confirm-eyebrow">SAVED AVATAR · SLOT <span id="avatar-confirm-slot"></span></p>
+                <h2 id="avatar-confirm-title">Replace this avatar?</h2>
+                <p class="avatar-confirm-copy">Compare the saved version with your changes before replacing it.</p>
+                <div class="avatar-compare">
+                    <figure><canvas id="avatar-compare-before" width="96" height="72"></canvas><figcaption>Saved version</figcaption></figure>
+                    <span class="avatar-compare-arrow" aria-hidden="true">→</span>
+                    <figure><canvas id="avatar-compare-after" width="96" height="72"></canvas><figcaption>Your changes</figcaption></figure>
+                </div>
+                <div class="avatar-confirm-actions">
+                    <button id="avatar-replace-cancel" class="avatar-small-button" type="button">Keep saved version</button>
+                    <button id="avatar-replace-accept" class="settings-done" type="button">Replace avatar</button>
+                </div>
+            </div>
+        </section>
+
+        <script src="loading-screen.js?v=20261217-wardrobe"></script>
+        <script src="game-settings.js?v=20261217-wardrobe"></script>
+        <script src="avatar-painter.js?v=20261217-wardrobe"></script>
+        <script src="avatar-library.js?v=20261217-wardrobe"></script>
+        <script src="game-progress.js?v=20261217-wardrobe"></script>
+
+        <!-- Run the game code -->
+        <script type="text/javascript" src="html5game/GeoMatrix Demo.js?cachebust=20261217-wardrobe"></script>
+
+        <!-- Builtin injector for injecting runner path -->
+
+
+        <script>
+            window.onload = function () {
+                if (window.location.protocol === 'file:') {
+                    document.getElementById('gm4html5_div_id').hidden = true;
+                    document.getElementById('local-preview-help').hidden = false;
+                    return;
+                }
+                if (typeof GameMaker_Init !== 'function') return;
+                var gameCanvas = document.getElementById('canvas');
+                function fitGameToWindow() {
+                    var scale = Math.min(window.innerWidth / gameCanvas.width, window.innerHeight / gameCanvas.height);
+                    gameCanvas.style.setProperty('--game-display-width', (gameCanvas.width * scale) + 'px');
+                    gameCanvas.style.setProperty('--game-display-height', (gameCanvas.height * scale) + 'px');
+                }
+                fitGameToWindow();
+                window.addEventListener('resize', fitGameToWindow);
+                document.addEventListener('fullscreenchange', fitGameToWindow);
+                new MutationObserver(fitGameToWindow).observe(gameCanvas, { attributes: true, attributeFilter: ['width', 'height'] });
+                GameMaker_Init();
+            };
+        </script>
+
+        <!-- Builtin injector for injecting google analytics code -->
+
+
+        <!-- Custom BodyEnd code is injected here -->
+
+    </body>
+
+    <!-- Custom PostBody code is injected here -->
+
+</html>

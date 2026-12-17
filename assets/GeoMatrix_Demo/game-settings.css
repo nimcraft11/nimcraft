@@ -1,0 +1,92 @@
+#game-ui { position: fixed; z-index: 2000; pointer-events: none; font: 700 12px/1.5 'Courier New', monospace; color: #effff8; }
+#game-ui[hidden], #direction-controls[hidden], #game-settings[hidden], #game-pause[hidden] { display: none; }
+.game-toolbar {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+.game-settings-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid #00e6dc;
+  border-radius: 3px;
+  color: #eafff8;
+  background: #020d16e8;
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  box-shadow: 3px 3px 0 #0009;
+}
+.game-settings-trigger svg { width: 18px; height: 18px; color: #00e6dc; }
+.game-settings-trigger:hover { background: #103337; }
+#game-ui[data-level-selection="true"] .game-settings-trigger { min-height: 32px; padding: 4px 8px; font-size: 10px; }
+#game-settings, #game-pause {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 2px solid #00e6dc;
+  border-radius: 8px;
+  color: #effff8;
+  background: #071722;
+  box-shadow: 8px 8px 0 #0006;
+  font: 14px/1.5 'Segoe UI', Arial, sans-serif;
+  pointer-events: auto;
+}
+#game-settings::backdrop, #game-pause::backdrop { background: #000b; }
+#game-pause { width: min(340px, calc(100vw - 32px)); }
+.pause-content { padding: 32px 24px; text-align: center; }
+.pause-icon { width: 40px; height: 40px; margin-bottom: 12px; color: #00e6dc; }
+.pause-content h2 { margin: 0 0 12px; color: #00eee1; font: 900 30px/1.4 'Courier New', monospace; text-transform: uppercase; }
+.pause-content p { margin: 0 0 24px; color: #a5bcc4; }
+.pause-content .settings-done { min-width: 150px; }
+.settings-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 22px; border-bottom: 1px solid #00e6dc33; }
+.settings-header h2 { margin: 0; color: #00eee1; font: 900 20px/1.5 'Courier New', monospace; text-transform: uppercase; }
+.settings-close { width: 44px; height: 44px; padding: 0; border: 1px solid #00e6dc55; border-radius: 4px; color: #effff8; background: #ffffff08; font: 26px/1 Arial, sans-serif; cursor: pointer; }
+.settings-body { padding: 20px 22px; }
+.settings-volume-label { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; font-weight: 700; }
+#settings-volume-value { color: #00eee1; font-family: 'Courier New', monospace; }
+#settings-volume { width: 100%; min-height: 32px; margin: 0; accent-color: #00e6dc; cursor: pointer; touch-action: pan-x; }
+.settings-description { margin: 6px 0 22px; color: #a5bcc4; font-size: 12px; }
+.settings-controls { padding: 0; margin: 0; border: 0; }
+.settings-controls legend { padding: 0; margin-bottom: 12px; font-weight: 700; }
+.settings-control-choice { display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; margin-bottom: 10px; padding: 12px; border: 1px solid #31535d; border-radius: 5px; background: #ffffff03; cursor: pointer; }
+.settings-control-choice:has(input:checked) { border-color: #00e6dc; background: #00e6dc12; }
+.settings-control-choice input { width: 18px; height: 18px; margin: 0; accent-color: #00e6dc; }
+.settings-control-choice strong { display: block; font-size: 14px; }
+.settings-control-choice small { display: block; margin-top: 2px; color: #a5bcc4; font-size: 12px; }
+.settings-controls-note { margin: 8px 0 0; color: #a5bcc4; font-size: 12px; }
+.settings-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; border-top: 1px solid #00e6dc33; }
+.settings-footer p { margin: 0; color: #a5bcc4; font-size: 11px; }
+.settings-done { min-width: 80px; min-height: 44px; border: 2px solid #00e6dc; border-radius: 4px; background: #00e6dc; color: #001718; font: 900 13px/1.5 'Courier New', monospace; text-transform: uppercase; cursor: pointer; }
+#game-ui button:focus-visible, #game-settings :focus-visible, #game-pause :focus-visible { outline: 2px solid #fff9e9; outline-offset: 4px; }
+#direction-controls { position: absolute; inset: 0; pointer-events: none; }
+.direction-pad { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); display: grid; grid-template-columns: repeat(3, var(--direction-size)); grid-template-rows: repeat(2, var(--direction-size)); gap: 5px; }
+.direction-pad, .direction-actions { --direction-size: clamp(44px, 7vmin, 60px); }
+.direction-button, .direction-action { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0; border: 2px solid #00e6dca6; border-radius: 7px; background: #03191ed9; color: #cafff4; font: 900 26px/1 'Courier New', monospace; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.direction-button.is-held, .direction-action.is-held, .direction-button:active, .direction-action:active { background: #00e6dc; color: #001718; border-color: #eafff8; }
+.direction-up { grid-column: 2; grid-row: 1; }
+.direction-left { grid-column: 1; grid-row: 2; }
+.direction-down { grid-column: 2; grid-row: 2; }
+.direction-right { grid-column: 3; grid-row: 2; }
+.direction-actions { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-rows: repeat(2, var(--direction-size)); gap: 5px; }
+.direction-action { width: calc(var(--direction-size) * 1.35); font-size: 11px; letter-spacing: .03em; }
+@media (max-height: 520px) {
+  .settings-header { padding: 8px 16px; }
+  .settings-body { padding: 12px 16px; }
+  .settings-description { margin-bottom: 12px; }
+  .settings-control-choice { min-height: 52px; padding: 8px 12px; }
+  .settings-footer { padding: 10px 16px; }
+}
+
+.game-toolbar .game-settings-trigger[hidden] { display: none; }

@@ -1,0 +1,98 @@
+#game-loader {
+  --ice: #fff9e9;
+  --neon: #00e6dc;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  color: var(--ice);
+  background: #00d8cd url('loading-cutscene.webp') center / cover no-repeat;
+  font-family: 'Courier New', monospace;
+  transition: opacity .45s ease, visibility .45s;
+}
+#game-loader[hidden] { display: none; }
+#game-loader.is-complete { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-top, .loader-bottom {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 6vw;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.loader-top { top: 0; }
+.loader-brand { color: #fff9e9; text-decoration: none; text-shadow: 2px 2px #000; }
+.loader-brand span { color: var(--neon); }
+.loader-edition { padding: 6px 12px; background: #000; color: var(--neon); }
+.loader-content { position: absolute; inset: 0; }
+.loader-heading { position: absolute; top: 17%; left: 6vw; right: 6vw; }
+.loader-eyebrow { margin: 0 0 10px; font-weight: 900; font-size: 15px; letter-spacing: .35em; text-shadow: 2px 2px #000; }
+.loader-title {
+  margin: 0;
+  font-size: clamp(38px, 7.8vw, 112px);
+  font-weight: 1000;
+  letter-spacing: -.07em;
+  line-height: 1;
+  color: #00eee1;
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #000;
+}
+.loader-title span { color: #00eee1; }
+.loader-tagline { margin: 18px 0 0; font-size: 13px; font-weight: 900; line-height: 1.5; text-shadow: 2px 2px #000; }
+.loader-progress-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 6vw 60px;
+  background: #000;
+  clip-path: polygon(0 20px, 24% 0, 100% 14px, 100% 100%, 0 100%);
+}
+.loader-progress-inner { max-width: 560px; }
+.loader-readout { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 12px; font-size: 12px; font-weight: 900; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; }
+#loader-percent { color: var(--neon); font-size: 20px; letter-spacing: 0; }
+.loader-track { height: 15px; padding: 3px; border: 2px solid var(--neon); background: #052324; }
+.loader-fill { width: 0; height: 100%; background: var(--neon); transition: width .2s ease-out; }
+.loader-tip { min-height: 1.6em; margin: 14px 0 0; color: #abbeb9; font-size: 11px; line-height: 1.6; }
+.loader-tip strong { color: #fff9e9; }
+.loader-bottom { bottom: 0; padding-top: 10px; padding-bottom: 14px; color: #7c9b96; font-size: 10px; }
+.loader-signal { display: inline-block; width: 6px; height: 6px; margin-right: 8px; background: var(--neon); animation: signal-pulse 1.6s ease-in-out infinite; }
+#loader-retry { margin-top: 12px; padding: 9px 16px; border: 2px solid var(--neon); color: #000; background: var(--neon); font: 900 12px/1.5 'Courier New', monospace; text-transform: uppercase; cursor: pointer; }
+#loader-retry[hidden] { display: none; }
+#game-loader a:focus-visible, #loader-retry:focus-visible { outline: 2px solid var(--neon); outline-offset: 5px; }
+@keyframes signal-pulse { 50% { opacity: .3; } }
+@media (max-width: 520px) {
+  #game-loader { background-position: 58% center; }
+  .loader-top { padding-top: 18px; font-size: 9px; }
+  .loader-heading { top: 18%; }
+  .loader-eyebrow { font-size: 12px; }
+  .loader-title { font-size: clamp(34px, 10vw, 52px); -webkit-text-stroke-width: 1px; text-shadow: 3px 3px #000; }
+  .loader-tagline { max-width: 220px; font-size: 11px; }
+  .loader-readout { font-size: 10px; letter-spacing: .03em; }
+  .loader-progress-panel { padding-top: 34px; }
+  .loader-bottom { font-size: 8px; letter-spacing: .04em; }
+}
+@media (max-height: 560px) {
+  .loader-top { padding-top: 12px; font-size: 9px; }
+  .loader-heading { top: 17%; }
+  .loader-eyebrow { margin-bottom: 6px; font-size: 10px; }
+  .loader-title { font-size: clamp(34px, 7vw, 56px); }
+  .loader-tagline { margin-top: 8px; font-size: 10px; }
+  .loader-progress-panel { padding-top: 28px; padding-bottom: 38px; }
+  .loader-readout { margin-bottom: 6px; font-size: 10px; }
+  #loader-percent { font-size: 16px; }
+  .loader-tip { margin-top: 8px; font-size: 10px; }
+  .loader-bottom { padding-bottom: 8px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #game-loader, #game-loader * { animation: none !important; transition: none !important; }
+}
