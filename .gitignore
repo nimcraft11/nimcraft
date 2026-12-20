@@ -1,1 +1,9 @@
 /bkp/
+
+# Local credentials and private signing material must not be committed.
+.env
+.env.*
+!.env.example
+/.aws/
+*.pem
+*.key

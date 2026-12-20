@@ -146,7 +146,7 @@
     const player = window.GeoMatrixSettings?.getPlayer();
     if (!player || window.GeoMatrixSettings.isOpen()) return false;
     const equipped = api().getEquippedPreferences();
-    playing = {type:emotes.includes(equipped.emote) ? equipped.emote : 'wave', elapsed:0, room:window._cn2._9b3, player}; return true;
+    playing = {type:emotes.includes(equipped.emote) ? equipped.emote : 'wave', elapsed:0, room:window._IY3._S05, player}; return true;
   }
   function getPose(preview = false) {
     const active = preview ? previewing : playing;
@@ -173,7 +173,7 @@
     if (!paused || api()?.isOpen()) idleTime += delta;
     if (previewing) { previewing.elapsed += delta; if (previewing.elapsed >= 1800) previewing = null; }
     if (playing) {
-      if (!player || player !== playing.player || window._cn2._9b3 !== playing.room) playing = null;
+      if (!player || player !== playing.player || window._IY3._S05 !== playing.room) playing = null;
       else if (!paused) { playing.elapsed += delta; if (playing.elapsed >= 1800) playing = null; }
     }
     if (!api()?.isOpen() && !confirmation.hidden) closeConfirmation();

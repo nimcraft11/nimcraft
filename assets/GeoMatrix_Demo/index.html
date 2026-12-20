@@ -16,11 +16,11 @@
 
         <!-- Set the title bar of the page -->
         <title>GeoMatrix Demo</title>
-        <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261217-geomatrix">
-        <link rel="icon" type="image/x-icon" sizes="64x64" href="favicon.ico?v=20261217-geomatrix">
-        <link rel="stylesheet" href="loading-screen.css?v=20261217-wardrobe">
-        <link rel="stylesheet" href="game-settings.css?v=20261217-wardrobe">
-        <link rel="stylesheet" href="avatar-painter.css?v=20261217-wardrobe">
+        <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261220-boss-hand-guard">
+        <link rel="icon" type="image/x-icon" sizes="64x64" href="favicon.ico?v=20261220-boss-hand-guard">
+        <link rel="stylesheet" href="loading-screen.css?v=20261220-boss-hand-guard">
+        <link rel="stylesheet" href="game-settings.css?v=20261220-boss-hand-guard">
+        <link rel="stylesheet" href="avatar-painter.css?v=20261220-boss-hand-guard">
 
         <!-- Custom PreStyle code is injected here -->
 
@@ -149,6 +149,12 @@
         </section>
 
         <div id="game-ui" hidden>
+            <div id="world-hud" hidden><strong data-world-title>I · THE SHATTERED EARTH</strong><span data-world-status></span><small id="world-objective"></small><p>WASD / arrows · Move &nbsp; SPACE · Jump &nbsp; E · Dash &nbsp; F · Sword &nbsp; X · Rune shot &nbsp; G · Interact<br>Drag · Look &nbsp; Wheel · Zoom &nbsp; Q/R · Orbit &nbsp; ESC · Levels</p>
+                <div id="world-boss" hidden><span id="world-boss-label"></span><div class="world-health-track"><i id="world-boss-fill"></i></div><div id="world-echo" hidden><span id="world-echo-label"></span><div class="world-health-track"><i id="world-echo-fill"></i></div></div></div>
+            </div>
+            <div id="world-cinematic" hidden><div class="world-cinema-top"></div><div class="world-cinema-bottom"><p id="world-cinema-caption"></p><button id="world-cinema-skip" type="button">Skip · G</button></div></div>
+            <div id="world-message" hidden role="status" aria-live="polite"></div>
+            <div id="world-map" hidden><small id="world-map-title">EARTH · CHOOSE YOUR ROUTE</small><svg viewBox="0 0 200 240" aria-label="Route map"><path d="M100 218 L40 162 L40 90 L100 77 L100 35 M100 218 L161 167 L161 131 L158 90 L100 77 M100 218 L100 77" fill="none" stroke="#aab5c855" stroke-width="2"/><g id="world-map-markers"></g></svg><small>GOLD · OBJECTIVE &nbsp; VIOLET · DEPARTURE</small></div>
             <div id="avatar-emote-bubble" hidden aria-live="polite"></div>
             <div class="game-toolbar">
             <button id="settings-trigger" class="game-settings-trigger" type="button" aria-haspopup="dialog" aria-controls="game-settings" aria-expanded="false">
@@ -163,21 +169,32 @@
                 <img id="avatar-toolbar-preview" width="20" height="20" alt="">
                 Avatar room
             </button>
+            <button id="world-exit" class="game-settings-trigger" type="button" hidden>← Levels</button>
+            <button id="world-camera-reset" class="game-settings-trigger" type="button" hidden>Reset camera</button>
             <button id="emote-game-trigger" class="game-settings-trigger" type="button" hidden>Y · Emote</button>
             </div>
             <div id="direction-controls" hidden aria-label="On-screen game controls">
+                <div id="world-joystick" role="group" aria-label="Movement joystick" hidden><span id="world-joystick-thumb"></span></div>
                 <div class="direction-pad" role="group" aria-label="Direction buttons">
                     <button type="button" class="direction-button direction-up" data-control-key="38" aria-label="Up / jump" aria-pressed="false">↑</button>
                     <button type="button" class="direction-button direction-left" data-control-key="37" aria-label="Left" aria-pressed="false">←</button>
                     <button type="button" class="direction-button direction-down" data-control-key="40" aria-label="Down" aria-pressed="false">↓</button>
                     <button type="button" class="direction-button direction-right" data-control-key="39" aria-label="Right" aria-pressed="false">→</button>
                 </div>
+                <div class="world-orbit" hidden><button type="button" class="direction-action" data-control-key="81" aria-label="Orbit camera left" aria-pressed="false">↶ LOOK</button><button type="button" class="direction-action" data-control-key="82" aria-label="Orbit camera right" aria-pressed="false">LOOK ↷</button></div>
                 <div class="direction-actions" role="group" aria-label="Action buttons">
+                    <button type="button" class="direction-action world-jump" data-control-key="32" aria-label="Jump" aria-pressed="false" hidden>JUMP</button>
                     <button type="button" class="direction-action" data-control-key="70" aria-label="Swing" aria-pressed="false">SWING</button>
                     <button type="button" class="direction-action" data-control-key="69" aria-label="Dash" aria-pressed="false">DASH</button>
+                    <button type="button" class="direction-action world-only" data-control-key="88" aria-label="Cast rune shot" aria-pressed="false" hidden>CAST</button>
+                    <button type="button" class="direction-action world-only world-interact" data-control-key="71" aria-label="Interact or board rocket" aria-pressed="false" hidden>USE · G</button>
                 </div>
             </div>
         </div>
+        <audio id="elemental-music" preload="none" loop>
+            <source src="../softbee-24-soft-bee-majestic-rise-318564.ogg" type="audio/ogg">
+            <source src="../softbee-24-soft-bee-majestic-rise-318564.mp3" type="audio/mpeg">
+        </audio>
         <dialog id="game-pause" aria-labelledby="pause-title">
             <div class="pause-content">
                 <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
@@ -354,14 +371,19 @@
             </div>
         </section>
 
-        <script src="loading-screen.js?v=20261217-wardrobe"></script>
-        <script src="game-settings.js?v=20261217-wardrobe"></script>
-        <script src="avatar-painter.js?v=20261217-wardrobe"></script>
-        <script src="avatar-library.js?v=20261217-wardrobe"></script>
-        <script src="game-progress.js?v=20261217-wardrobe"></script>
+        <script src="loading-screen.js?v=20261220-boss-hand-guard"></script>
+        <script src="game-settings.js?v=20261220-boss-hand-guard"></script>
+        <script src="world-geometry.js?v=20261220-boss-hand-guard"></script>
+        <script src="world-characters.js?v=20261220-boss-hand-guard"></script>
+        <script src="world-bosses.js?v=20261220-boss-hand-guard"></script>
+        <script src="world-campaign.js?v=20261220-boss-hand-guard"></script>
+        <script src="game-world.js?v=20261220-black-levels"></script>
+        <script src="avatar-painter.js?v=20261220-boss-hand-guard"></script>
+        <script src="avatar-library.js?v=20261220-boss-hand-guard"></script>
+        <script src="game-progress.js?v=20261220-boss-hand-guard"></script>
 
         <!-- Run the game code -->
-        <script type="text/javascript" src="html5game/GeoMatrix Demo.js?cachebust=20261217-wardrobe"></script>
+        <script type="text/javascript" src="html5game/GeoMatrix Demo.js?cachebust=20261220-boss-hand-guard"></script>
 
         <!-- Builtin injector for injecting runner path -->
 
@@ -384,6 +406,7 @@
                 window.addEventListener('resize', fitGameToWindow);
                 document.addEventListener('fullscreenchange', fitGameToWindow);
                 new MutationObserver(fitGameToWindow).observe(gameCanvas, { attributes: true, attributeFilter: ['width', 'height'] });
+                if (window.GeoMatrixWorld) window.GeoMatrixWorld.configureExport(window._83);
                 GameMaker_Init();
             };
         </script>
