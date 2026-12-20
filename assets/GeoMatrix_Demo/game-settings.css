@@ -90,3 +90,56 @@
 }
 
 .game-toolbar .game-settings-trigger[hidden] { display: none; }
+#world-hud { position:absolute; top:var(--world-hud-top,12px); left:50%; width:min(430px,45%); transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:4px; color:#f1fff5; font:700 12px/1.4 'Segoe UI',Arial,sans-serif; text-align:center; text-shadow:0 2px 5px #10291d; pointer-events:none; }
+#world-hud strong { font-size:15px; letter-spacing:.16em; }
+#world-hud span { padding:4px 12px; border:1px solid #ffffff44; border-radius:20px; background:#153127a8; }
+#world-hud p { position:fixed; top:calc(100% + 8px); width:min(730px,90vw); margin:0; font-size:10px; color:#e7f4e8; }
+#world-hud[hidden], #world-camera-reset[hidden], #world-joystick[hidden], .world-jump[hidden], .world-orbit[hidden], .direction-pad[hidden] { display:none; }
+#world-joystick { position:absolute; left:18px; bottom:18px; width:108px; height:108px; display:grid; place-items:center; border:2px solid #e5fff6aa; border-radius:50%; background:radial-gradient(circle,#203f3ca8,#0d2a2b8f); box-shadow:inset 0 0 20px #00191366; pointer-events:auto; touch-action:none; }
+#world-joystick-thumb { width:42px; height:42px; border:2px solid #d3fff0; border-radius:50%; background:#4b9b88bb; box-shadow:0 3px 12px #001b1977; pointer-events:none; }
+.world-orbit { position:absolute; bottom:144px; left:16px; display:flex; gap:8px; pointer-events:auto; }
+.world-orbit .direction-action { min-width:50px; width:54px; min-height:34px; height:34px; font-size:10px; }
+#game-ui[data-world="true"] .direction-actions { grid-template-rows:repeat(3,var(--direction-size)); }
+#game-ui[data-world="true"] .direction-pad { bottom:18px; }
+#game-ui[data-world="true"] .direction-action, #game-ui[data-world="true"] .direction-button { background:#173f3bbb; border-color:#d7ffebaa; box-shadow:0 2px 10px #051e2366; }
+#game-ui[data-world="true"] .direction-action.is-held, #game-ui[data-world="true"] .direction-button.is-held { background:#b3f8d7; color:#173a2d; }
+@media(max-width:700px) { #world-hud { width:70%; } #world-hud strong { font-size:12px; } #world-hud span { font-size:10px; } #world-hud p { display:none; } #world-camera-reset { font-size:10px; padding:6px 8px; } }
+@media(max-height:500px) { #world-joystick { width:92px;height:92px;bottom:12px;left:12px; } #world-joystick-thumb { width:36px;height:36px; } .world-orbit { bottom:114px;left:12px; } #game-ui[data-world="true"] .direction-actions { --direction-size:44px;bottom:12px; } #game-ui[data-world="true"] .direction-pad { --direction-size:44px;bottom:12px; } }
+/* Third Wall expedition HUD. */
+#world-hud { width:min(550px,49%); gap:5px; }
+#world-hud strong { font-size:14px; letter-spacing:.12em; }
+#world-objective { font:600 11px/1.4 'Segoe UI',sans-serif; color:#f1d9a4; }
+#world-hud p { top:calc(100% + 7px); font-size:9px; line-height:1.7; }
+#world-boss { width:min(430px,100%); padding:8px 12px; box-sizing:border-box; background:#0b071fe0; border:1px solid #ad7df67a; border-radius:6px; }
+#world-boss span { display:block; border:0; padding:0; border-radius:0; background:none; font:700 10px/1.5 'Segoe UI',sans-serif; letter-spacing:.09em; }
+.world-health-track { height:7px; background:#1b152c; border:1px solid #715683; margin-top:5px; overflow:hidden; }
+.world-health-track i { display:block; height:100%; width:100%; background:linear-gradient(90deg,#5c25b3,#eb78d7); transition:width .15s linear; }
+#world-echo { margin-top:7px; }
+#world-echo-fill { background:linear-gradient(90deg,#277975,#a3f2d5); }
+#world-message { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); width:min(520px,48%); box-sizing:border-box; padding:10px 15px; border:1px solid #ceb17966; border-radius:6px; background:#0b0e1de6; color:#fff0c8; text-align:center; font:600 12px/1.5 'Segoe UI',Arial,sans-serif; pointer-events:none; box-shadow:0 5px 20px #0006; }
+#world-map { position:absolute; right:15px; top:76px; width:144px; padding:10px; border:1px solid #d2b57d66; border-radius:8px; background:#090b19c9; text-align:center; pointer-events:none; }
+#world-map small { display:block; font:700 8px/1.5 'Segoe UI',sans-serif; color:#d2c5a5; }
+#world-map svg { width:130px; height:155px; }
+#world-hud[hidden],#world-message[hidden],#world-map[hidden],#world-boss[hidden],#world-echo[hidden],.world-only[hidden],#world-exit[hidden] { display:none; }
+#game-ui[data-world="true"] .direction-actions { grid-template-columns:repeat(2,52px); grid-template-rows:repeat(3,44px); gap:5px; }
+#game-ui[data-world="true"] .direction-actions .direction-action { width:52px; min-width:44px; font-size:10px; }
+#game-ui[data-world="true"] .world-interact { grid-column:span 2; width:109px !important; }
+@media(max-width:900px) { #world-hud { width:46%; } #world-hud strong { font-size:11px; } #world-hud p { display:none; } #world-map { display:none; } #world-objective { font-size:10px; } #world-message { width:45%; font-size:10px; bottom:12px; } #world-exit { padding:6px 7px; font-size:10px; } }
+@media(max-width:700px) { #world-hud { width:85%; } #world-hud strong { font-size:11px; } #world-hud span { font-size:9px; } #world-message { width:90%; bottom:8px; font-size:9px; padding:6px 8px; } #world-boss { padding:4px 6px; } #world-objective { display:none; } }
+
+#world-hud[data-boss="true"] p, #world-hud[data-boss="true"] #world-objective { display:none; }
+
+#world-boss { position:absolute; right:14px; top:var(--world-boss-top,12px); width:min(310px,28%); pointer-events:none; text-align:center; }
+#world-boss span { color:#f2e7ff; font:700 10px/1.5 'Segoe UI',sans-serif; }
+@media(max-width:700px) { #world-boss { right:16px; width:calc(100% - 32px); padding:6px 9px; } }
+
+#world-cinematic { position:absolute; inset:0; z-index:2; pointer-events:none; }
+#world-cinematic[hidden] { display:none; }
+.world-cinema-top { position:absolute; top:0; left:0; right:0; height:10%; background:#000; }
+.world-cinema-bottom { position:absolute; bottom:0; left:0; right:0; height:15%; min-height:48px; display:flex; align-items:center; justify-content:center; background:#000; }
+#world-cinema-caption { margin:0; max-width:65%; color:#f6e5bb; text-align:center; font:600 clamp(10px,1.3vw,16px)/1.5 Georgia,serif; letter-spacing:.04em; }
+#world-cinema-skip { min-height:36px; min-width:60px; position:absolute; right:14px; bottom:14px; padding:7px 12px; border:1px solid #b2935c; border-radius:4px; color:#f5e4b7; background:#151020; font:700 11px/1.4 'Segoe UI',sans-serif; pointer-events:auto; cursor:pointer; }
+#world-cinema-skip:disabled { opacity:.4; cursor:default; }
+#game-ui[data-world-phase="boss-intro"] #world-hud, #game-ui[data-world-phase="boss-intro"] #world-boss, #game-ui[data-world-phase="boss-intro"] #world-message, #game-ui[data-world-phase="boss-intro"] #world-map, #game-ui[data-world-phase="boss-intro"] #direction-controls, #game-ui[data-world-phase="boss-intro"] #world-camera-reset { visibility:hidden; pointer-events:none; }
+#game-ui[data-world-phase="boss-intro"] .game-toolbar { z-index:4; }
+@media(max-width:700px) { #world-cinema-caption { max-width:67%; margin-right:28%; font-size:10px; } #world-cinema-skip { right:7px; bottom:10px; padding:5px 7px; font-size:9px; } }

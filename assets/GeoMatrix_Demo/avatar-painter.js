@@ -29,7 +29,7 @@
   sheet.width = 512;
   sheet.height = size;
   sheet.complete = true;
-  sheet._z24 = 0;
+  sheet._lT5 = 0;
   const sheetContext = sheet.getContext('2d');
   let sprite = null;
   let originalEntries = [];
@@ -46,6 +46,8 @@
   let strokeChanged = false;
   let lastPoint = null;
   let ready = false;
+  let appearanceRevision = 0;
+  const worldFrames = new Map();
   let roomOpen = false;
   let paintLoaded = false;
   let previewFrame = -1;
@@ -185,20 +187,21 @@
   }
 
   function invalidateTexture(canvas = sheet) {
-    const texture = canvas._TG2;
-    if (texture && window._hG2) {
-      window._hG2._I14();
-      window._hG2._uI2._W34(texture);
-      window._hG2._X34(texture._Ep3);
-      canvas._TG2 = null;
+    const texture = canvas._8w4;
+    if (texture && window._xv4) {
+      window._xv4._uS5();
+      window._xv4._Kx4._IU5(texture);
+      window._xv4._JU5(texture._uf5);
+      canvas._8w4 = null;
     }
   }
 
   function applyPaint(pixels) {
+    appearanceRevision++;worldFrames.clear();
     const hasPaint = pixels.some((value, index) => index % 4 === 3 && value > 0);
     invalidateTexture();
     if (!hasPaint) {
-      sprite._XG2 = originalEntries.slice();
+      sprite._cw4 = originalEntries.slice();
     } else {
       updateOverlay(pixels);
       sheetContext.clearRect(0, 0, sheet.width, sheet.height);
@@ -206,18 +209,18 @@
         compose(scratchContext, index, pixels);
         sheetContext.drawImage(scratch, index * size, 0);
       });
-      if (textureIndex === null) textureIndex = window._no3(sheet);
+      if (textureIndex === null) textureIndex = window._9e5(sheet);
       customEntries = baseFrames.map((frame, index) => {
-        const entry = new window._tR2();
+        const entry = new window._IG4();
         Object.assign(entry, {
-          x: index * size, y: 0, _d2: size, _e2: size, _Il2: 0, _Jl2: 0,
-          _Kl2: size, _Ll2: size, _Ml2: size, _Nl2: size, _Ol2: textureIndex,
+          x: index * size, y: 0, _x4: size, _y4: size, _aX3: 0, _bX3: 0,
+          _cX3: size, _dX3: size, _eX3: size, _fX3: size, _gX3: textureIndex,
         });
-        window._Do3(entry);
+        window._oe5(entry);
         return entry;
       });
       // Only drawing frames change. Sprite origins, animation and collision data remain intact.
-      sprite._XG2 = customEntries;
+      sprite._cw4 = customEntries;
     }
     applyHands(pixels);
     updateOverlay(pixels);
@@ -231,7 +234,7 @@
       const hand = index < 4;
       const base = hand ? handSprite : sprite;
       if (!asset) {
-        const canvas = document.createElement('canvas'); canvas.width = canvas.height = 64; canvas.complete = true; canvas._z24 = 0;
+        const canvas = document.createElement('canvas'); canvas.width = canvas.height = 64; canvas.complete = true; canvas._lT5 = 0;
         asset = { canvas, ctx: canvas.getContext('2d'), textureIndex: null, renderer: Object.create(base) };
         renderAssets.set(index, asset);
       }
@@ -242,14 +245,14 @@
         asset.ctx.drawImage(scratch, 21, 21, 22, 22, 0, 0, 22, 22);
       } else asset.ctx.putImageData(new ImageData(pixels.slice(index * layerBytes, (index + 1) * layerBytes), size, size), 0, 0);
       const width = hand ? 22 : 64;
-      if (asset.textureIndex === null) asset.textureIndex = window._no3(asset.canvas);
-      const entry = new window._tR2();
-      Object.assign(entry, {x:0, y:0, _d2:width, _e2:width, _Il2:0, _Jl2:0, _Kl2:width, _Ll2:width, _Ml2:width, _Nl2:width, _Ol2:asset.textureIndex});
-      window._Do3(entry);
-      asset.renderer._XG2 = [entry]; asset.renderer._rF2 = 1;
+      if (asset.textureIndex === null) asset.textureIndex = window._9e5(asset.canvas);
+      const entry = new window._IG4();
+      Object.assign(entry, {x:0, y:0, _x4:width, _y4:width, _aX3:0, _bX3:0, _cX3:width, _dX3:width, _eX3:width, _fX3:width, _gX3:asset.textureIndex});
+      window._oe5(entry);
+      asset.renderer._cw4 = [entry]; asset.renderer._xu4 = 1;
       asset.painted = pixels.subarray(index * layerBytes, (index + 1) * layerBytes).some((value, i) => i % 4 === 3 && value > 0);
     }
-    handSprite._XG2 = renderAssets.get(2).renderer._XG2;
+    handSprite._cw4 = renderAssets.get(2).renderer._cw4;
   }
 
   function makePreset(preset) {
@@ -296,21 +299,21 @@
     ready = false;
     trigger.disabled = true;
     sprite = nextSprite;
-    originalEntries = sprite._XG2.slice();
+    originalEntries = sprite._cw4.slice();
     textureIndex = null;
-    sheet._TG2 = null;
+    sheet._8w4 = null;
     baseFrames = originalEntries.map(entry => {
       const frame = document.createElement('canvas');
       frame.width = frame.height = size;
-      frame.getContext('2d').drawImage(entry._vG2, entry.x, entry.y, entry._d2, entry._e2, entry._Il2, entry._Jl2, entry._Kl2, entry._Ll2);
+      frame.getContext('2d').drawImage(entry._Lv4, entry.x, entry.y, entry._x4, entry._y4, entry._aX3, entry._bX3, entry._cX3, entry._dX3);
       return frame;
     });
-    handSprite = window._xE2._yE2(75);
-    handEntries = handSprite._XG2.slice(); renderAssets.clear();
+    handSprite = window._Dt4._Et4(87);
+    handEntries = handSprite._cw4.slice(); renderAssets.clear();
     handPixels = handEntries.map(entry => {
       const c = document.createElement('canvas'); c.width = c.height = size;
       const ctx = c.getContext('2d');
-      ctx.drawImage(entry._vG2, entry.x, entry.y, entry._d2, entry._e2, 21 + entry._Il2, 21 + entry._Jl2, entry._Kl2, entry._Ll2);
+      ctx.drawImage(entry._Lv4, entry.x, entry.y, entry._x4, entry._y4, 21 + entry._aX3, 21 + entry._bX3, entry._cX3, entry._dX3);
       return ctx.getImageData(0, 0, size, size).data;
     });
     framePixels.length = 0;
@@ -431,7 +434,7 @@
   }
 
   function openRoom(navigate = true) {
-    if (roomOpen || !ready || window._cn2?._9b3 !== 12) return;
+    if (roomOpen || !ready || window._IY3?._S05 !== 18) return;
     draft = committed.slice();
     window.GeoMatrixLibrary?.restorePreferences(committedPreferences);
     window.GeoMatrixLibrary?.showTab('paint');
@@ -659,9 +662,40 @@
     else undoButton.click();
   });
 
+  // The 3D avatar uses the same committed pixels as the editor. Face pixels
+  // belong to its front surface; the back is filled with the painted body colour.
+  function getWorldAppearance(frame = 0) {
+    if (!ready || !framePixels.length) return null;
+    frame = Math.abs(Math.floor(frame)) % framePixels.length;
+    if (worldFrames.has(frame)) return worldFrames.get(frame);
+    const original = framePixels[frame], front = original.slice(), back = original.slice();
+    const counts = new Map();
+    for (let i = 0; i < original.length; i += 4) if (original[i+3] && isBody(original,i)) {
+      const col = committed[i+3] ? [...committed.subarray(i,i+3)] : [...original.subarray(i,i+3)];
+      const key = col.join(',');counts.set(key,(counts.get(key)||0)+1);
+    }
+    const bodyColour = [...counts].sort((a,b)=>b[1]-a[1])[0]?.[0].split(',').map(Number) || [0,174,240];
+    for (let i = 0; i < original.length; i += 4) {
+      if (!original[i+3]) continue;
+      const body = isBody(original,i),offset = body ? 0 : layerBytes;
+      if (committed[offset+i+3]) front.set(committed.subarray(offset+i,offset+i+3),i);
+      back.set(body ? front.subarray(i,i+3) : bodyColour,i);
+    }
+    const hand = side => {
+      const result = handPixels[frame % handPixels.length].slice();
+      for(let i=0;i<result.length;i+=4) if(result[i+3] && committed[side*layerBytes+i+3]) result.set(committed.subarray(side*layerBytes+i,side*layerBytes+i+3),i);
+      return result;
+    };
+    const appearance = {revision:appearanceRevision,frame,width:size,height:size,front,back,
+      leftHand:hand(2),rightHand:hand(3),hat:committed.slice(4*layerBytes,5*layerBytes),
+      backItem:committed.slice(5*layerBytes,6*layerBytes),frontItem:committed.slice(6*layerBytes,7*layerBytes)};
+    worldFrames.set(frame,appearance);return appearance;
+  }
+
   window.GeoMatrixAvatar = {
     isOpen: () => roomOpen,
     snapshot, save: saveAvatar,
+    getWorldAppearance,
     getEquippedPreferences: () => ({emote:committedPreferences.emote, animation:committedPreferences.animation}),
     async load(saved) {
       const pixels = await decodeSnapshot(saved);
@@ -675,20 +709,20 @@
     playEmote: () => window.GeoMatrixLibrary?.playEmote(),
     drawHand(instance, side) {
       const asset = renderAssets.get(side === 'left' ? 2 : 3);
-      if (!ready || !asset) { window._pw2(instance); return; }
+      if (!ready || !asset) { window._W64(instance); return; }
       const pose = window.GeoMatrixLibrary?.getPose(false)?.[side] || {};
-      asset.renderer._bH2(0, instance.x + (pose.x || 0), instance.y + (pose.y || 0), instance._Wy2, instance._dx2, instance._6w2 + (pose.angle || 0), instance._ow2, instance._nw2);
+      asset.renderer._rw4(0, instance.x + (pose.x || 0), instance.y + (pose.y || 0), instance._274, instance._V84, instance._C64 + (pose.angle || 0), instance._V64, instance._U64);
     },
     drawPlayer(instance) {
-      if (!ready) { window._pw2(instance); return; }
+      if (!ready) { window._W64(instance); return; }
       const pose = window.GeoMatrixLibrary?.getPose(false) || {};
-      const x = instance.x, y = instance.y + (pose.y || 0), sx = instance._Wy2 * (pose.scale || 1), sy = instance._dx2 * (pose.scale || 1), angle = instance._6w2 + (pose.angle || 0);
+      const x = instance.x, y = instance.y + (pose.y || 0), sx = instance._274 * (pose.scale || 1), sy = instance._V84 * (pose.scale || 1), angle = instance._C64 + (pose.angle || 0);
       const drawItem = index => {
         const asset = renderAssets.get(index);
-        if (asset?.painted) asset.renderer._bH2(0, x, y, sx, sy, angle, instance._ow2, instance._nw2);
+        if (asset?.painted) asset.renderer._rw4(0, x, y, sx, sy, angle, instance._V64, instance._U64);
       };
       drawItem(5);
-      window._Ls2(instance, instance._Lm2, instance._ez2, x, y, sx, sy, angle, instance._ow2, instance._nw2);
+      window._g34(instance, instance._bY3, instance._U84, x, y, sx, sy, angle, instance._V64, instance._U64);
       drawItem(6); drawItem(4);
     },
     addItem(kind) {
@@ -709,8 +743,8 @@
     },
   };
   function update() {
-    if (window._oW5 === 3 && window._xE2) {
-      const next = window._xE2._yE2(76);
+    if (window._WL7 === 3 && window._Dt4) {
+      const next = window._Dt4._Et4(88);
       if (next && next !== sprite) initialize(next).catch(() => { status.textContent = 'Avatar artwork could not be loaded.'; });
       if (ready && roomOpen) {
         const frame = Math.floor(performance.now() / 160) % baseFrames.length;

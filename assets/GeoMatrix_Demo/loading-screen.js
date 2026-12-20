@@ -39,11 +39,11 @@
   function watchLoading() {
     if (stopped) return;
     // These are the asset counters and startup state provided by this GameMaker export.
-    if (window._SU4 > 0) {
-      update(Math.min(99, Math.floor(window._7n3 / window._SU4 * 100)));
+    if (window._xK6 > 0) {
+      update(Math.min(99, Math.floor(window._Uc5 / window._xK6 * 100)));
       status.textContent = lastPercent < 80 ? 'Loading the world' : 'Preparing your adventure';
     }
-    if (window._oW5 === 3) {
+    if (window._WL7 === 3) {
       update(100);
       status.textContent = 'Ready to play';
       stopped = true;
